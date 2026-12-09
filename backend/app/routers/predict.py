@@ -1,9 +1,10 @@
 """POST /predict: riesgo de baja de un socio (requiere API key)."""
-from fastapi import APIRouter, Depends
 
-from app.security import verificar_api_key
+from fastapi import APIRouter, Depends
 from gimnasio.modelo import cargar_modelo, predecir
 from gimnasio.schemas import PrediccionSalida, SocioEntrada
+
+from app.security import verificar_api_key
 
 router = APIRouter(tags=["prediccion"], dependencies=[Depends(verificar_api_key)])
 
@@ -14,5 +15,6 @@ router = APIRouter(tags=["prediccion"], dependencies=[Depends(verificar_api_key)
     responses={401: {"description": "API key incorrecta o ausente"}},
 )
 def predict(entrada: SocioEntrada) -> PrediccionSalida:
-    # TODO C4
-    pass
+    payload = cargar_modelo()
+    pred = predecir(entrada, payload)
+    return pred
