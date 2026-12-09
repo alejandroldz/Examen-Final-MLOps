@@ -79,7 +79,9 @@ def predecir(entrada: SocioEntrada, payload: dict) -> PrediccionSalida:
     probabilidad = modelo.predict_proba(codificado)[0][1]
     riesgo = clasificar_riesgo(probabilidad)
     return PrediccionSalida(
-        probabilidad_baja=probabilidad, riesgo=riesgo, version_modelo=payload["version"]
+        probabilidad_baja=round(float(probabilidad), 4),
+        riesgo=riesgo,
+        version_modelo=payload["version"],
     )
 
 

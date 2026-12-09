@@ -34,7 +34,7 @@ curl -s -X POST http://localhost:8000/predict \
 ```
 
 ```
-{"probabilidad_baja":0.6054360955564176,"riesgo":"alto","version_modelo":"1.0.0"}
+{"probabilidad_baja":0.6054,"riesgo":"alto","version_modelo":"1.0.0"}
 ```
 
 ## 4. La misma petición sin clave
